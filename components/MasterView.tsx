@@ -45,10 +45,10 @@ export default function MasterView() {
     setTasks(tasks.map(t => t.id === id ? { ...t, is_complete: !current } : t))
   }
 
-  const today = new Date().toISOString().split('T')[0]
+  const today = new Date().toLocaleDateString('en-CA')
   const weekEnd = new Date()
   weekEnd.setDate(weekEnd.getDate() + 7)
-  const weekEndStr = weekEnd.toISOString().split('T')[0]
+  const weekEndStr = weekEnd.toLocaleDateString('en-CA')
 
   const filtered = tasks.filter(t => {
     if (typeFilter !== 'all' && t.timelines?.type !== typeFilter) return false
@@ -86,11 +86,10 @@ export default function MasterView() {
               <button
                 key={f}
                 onClick={() => setDateFilter(f)}
-                className={`px-3 py-1.5 text-sm capitalize transition-colors ${
-                  dateFilter === f
+                className={`px-3 py-1.5 text-sm capitalize transition-colors ${dateFilter === f
                     ? 'bg-blue-600 text-white'
                     : 'bg-white text-gray-600 hover:bg-gray-50'
-                }`}
+                  }`}
               >
                 {f === 'all' ? 'All Dates' : f === 'today' ? 'Today' : 'This Week'}
               </button>
@@ -102,11 +101,10 @@ export default function MasterView() {
               <button
                 key={f}
                 onClick={() => setTypeFilter(f)}
-                className={`px-3 py-1.5 text-sm transition-colors ${
-                  typeFilter === f
+                className={`px-3 py-1.5 text-sm transition-colors ${typeFilter === f
                     ? 'bg-blue-600 text-white'
                     : 'bg-white text-gray-600 hover:bg-gray-50'
-                }`}
+                  }`}
               >
                 {f === 'all' ? 'All Types' : f}
               </button>
@@ -141,15 +139,14 @@ export default function MasterView() {
               {sorted.map(task => (
                 <tr
                   key={task.id}
-                  className={`border-b border-gray-100 transition-colors ${
-                    task.is_complete
+                  className={`border-b border-gray-100 transition-colors ${task.is_complete
                       ? 'bg-gray-50 opacity-50'
                       : isToday(task.date)
-                      ? 'bg-blue-50'
-                      : isPastDue(task)
-                      ? 'bg-gray-50'
-                      : 'hover:bg-gray-50'
-                  }`}
+                        ? 'bg-blue-50'
+                        : isPastDue(task)
+                          ? 'bg-gray-50'
+                          : 'hover:bg-gray-50'
+                    }`}
                 >
                   <td className="px-4 py-3">
                     <input
@@ -163,11 +160,10 @@ export default function MasterView() {
                     {task.timelines?.name}
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
-                      task.timelines?.type === 'Campaign' ? 'bg-purple-100 text-purple-700' :
-                      task.timelines?.type === 'Newsletter' ? 'bg-green-100 text-green-700' :
-                      'bg-orange-100 text-orange-700'
-                    }`}>
+                    <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${task.timelines?.type === 'Campaign' ? 'bg-purple-100 text-purple-700' :
+                        task.timelines?.type === 'Newsletter' ? 'bg-green-100 text-green-700' :
+                          'bg-orange-100 text-orange-700'
+                      }`}>
                       {task.timelines?.type}
                     </span>
                   </td>
