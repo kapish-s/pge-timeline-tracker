@@ -5,10 +5,13 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import TimelineList from '@/components/TimelineList'
 import MasterView from '@/components/MasterView'
+import UploadCSV from '@/components/UploadCSV'
 
 export default function DashboardPage() {
   const router = useRouter()
   const [loading, setLoading] = useState(true)
+  const [showUpload, setShowUpload] = useState(false)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -23,6 +26,10 @@ export default function DashboardPage() {
   const handleSignOut = async () => {
     await supabase.auth.signOut()
     router.push('/')
+  }
+
+  const handleUploadSuccess = () => {
+    setRefreshKey(k => k + 1)
   }
 
   if (loading) return (
@@ -42,10 +49,21 @@ export default function DashboardPage() {
           Sign out
         </button>
       </header>
+
       <div className="flex flex-1 overflow-hidden">
-        <TimelineList onUploadClick={() => {}} />
-        <MasterView />
+        <TimelineList
+          key={refreshKey}
+          onUploadClick={() => setShowUpload(true)}
+        />
+        <MasterView key={refreshKey} />
       </div>
+
+      {showUpload && (
+        <UploadCSV
+          onClose={() => setShowUpload(false)}
+          onSuccess={handleUploadSuccess}
+        />
+      )}
     </div>
   )
 }
